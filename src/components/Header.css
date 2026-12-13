@@ -1,0 +1,164 @@
+/* 공통 헤더 */
+
+.header {
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 24px;
+}
+
+.logo {
+    min-width: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--color-primary);
+    letter-spacing: -0.5px;
+}
+
+
+/* PC 내비게이션 */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-left: auto;
+}
+
+.navigation a {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.navigation a.active {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.navigation .add-button {
+    padding: 8px 14px;
+    background: var(--color-primary);
+    color: white;
+    border-radius: 6px;
+}
+
+.navigation .add-button:hover,
+.navigation .add-button.active {
+    background: #A34433;
+    color: white;
+}
+
+/* PC에서는 아이콘 숨김 */
+
+.nav-icon {
+    display: none;
+}
+
+
+/* 로그아웃 버튼 */
+
+.logout-button {
+    flex-shrink: 0;
+    padding: 7px 10px;
+
+    font-size: 11px;
+    color: var(--color-text-muted);
+    background: transparent;
+
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+}
+
+.logout-button:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+
+/* 모바일 헤더 및 하단 내비게이션 */
+
+@media (max-width: 768px) {
+
+    .header-inner {
+        padding: 12px 16px;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+        line-height: 1.4;
+    }
+
+    .logout-button {
+        font-size: 10px;
+        padding: 6px 8px;
+    }
+
+    .navigation {
+        position: fixed;
+        z-index: 100;
+
+        bottom: 0;
+        left: 0;
+        right: 0;
+
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+
+        margin: 0;
+        padding: 6px 4px
+            calc(6px + env(safe-area-inset-bottom, 0px));
+
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-border);
+
+        box-shadow: 0 -4px 16px #00000008;
+    }
+
+    .navigation a,
+    .navigation .add-button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+
+        min-height: 52px;
+        padding: 4px 0;
+
+        font-size: 11px;
+        color: var(--color-text-muted);
+        background: transparent;
+        border-radius: 8px;
+    }
+
+    .navigation a.active,
+    .navigation .add-button.active {
+        color: var(--color-primary);
+        font-weight: 700;
+        background: var(--color-accent);
+    }
+
+    .navigation .add-button:hover {
+        color: var(--color-primary);
+        background: var(--color-accent);
+    }
+
+    .nav-icon {
+        display: block;
+        font-size: 22px;
+        line-height: 1;
+    }
+}

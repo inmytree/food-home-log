@@ -1,0 +1,92 @@
+.place-card-link {
+  display: flex;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.place-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: box-shadow 0.2s;
+}
+
+.place-card:hover {
+  box-shadow: 0 4px 14px #0000000d;
+}
+
+.place-card-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-accent);
+}
+
+.place-card-photo .place-image,
+.place-card-photo .image-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.place-card-content {
+  padding: 12px;
+  min-width: 0;
+}
+
+.place-card-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.place-number {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.place-category {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  color: var(--color-primary);
+  background: var(--color-accent);
+}
+
+.place-card h2 {
+  font-size: 15px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.place-card p {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin: 5px 0;
+}
+
+.place-card .visit-status {
+  display: inline-block;
+  font-size: 10px;
+  padding: 4px 8px;
+  margin-top: 8px;
+  border-radius: 4px;
+  background: var(--color-accent);
+}
+
+.best-badge {
+  display: inline-block;
+  padding: 3px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #946018;
+  background: #FFF0CA;
+  border-radius: 4px;
+}

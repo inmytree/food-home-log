@@ -1,0 +1,302 @@
+/* 상세페이지 컨테이너 */
+
+.detail-page .back-link {
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.detail-page .place-detail {
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+}
+
+
+/* 제목 및 상태 영역 */
+
+.detail-page .detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.detail-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-heading h1 {
+    margin: 10px 0;
+    font-size: clamp(24px, 3vw, 34px);
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.detail-heading .place-category {
+    font-size: 12px;
+}
+
+.detail-heading .star-rating {
+    color: #C58B35;
+    font-size: 16px;
+}
+
+.detail-heading .rating-number {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+
+/* 상태 변경 버튼 */
+
+.detail-status-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.detail-page .detail-status-actions button {
+    margin: 0;
+    padding: 8px 12px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+
+    background: var(--color-accent);
+    color: var(--color-text);
+
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.detail-page .detail-status-actions .visit-button.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+.detail-page .detail-status-actions .best-button.active {
+    background: #FFF0CA;
+    border-color: #EBCB83;
+    color: #946018;
+}
+
+.detail-page .detail-status-actions .favorite-button.active {
+    background: #FBE8E3;
+    border-color: #E5B6AA;
+    color: var(--color-primary);
+}
+
+
+/* 장소 정보와 사진 배치 */
+
+.detail-page .detail-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1.2fr);
+
+    align-items: start;
+    gap: 32px;
+    margin: 28px 0;
+}
+
+.detail-page .detail-content h2 {
+    margin: 0 0 16px;
+    font-size: 17px;
+}
+
+.detail-page .detail-info {
+    margin: 0;
+}
+
+.detail-row {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 12px;
+
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+
+    font-size: 13px;
+}
+
+.detail-row dt {
+    color: var(--color-text-muted);
+}
+
+.detail-row dd {
+    margin: 0;
+    color: var(--color-text);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+
+/* 사진 영역 */
+
+.detail-page .detail-photo .place-image,
+.detail-page .detail-photo .image-placeholder {
+    display: flex;
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 4 / 3;
+
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.detail-page .detail-photo .image-placeholder {
+    background: var(--color-accent);
+    color: var(--color-text-muted);
+}
+
+
+/* 방문 후기 */
+
+.detail-page .review-section {
+    padding: 20px;
+    margin-bottom: 24px;
+
+    background: var(--color-accent);
+    border-radius: 8px;
+}
+
+.detail-page .review-section h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.detail-page .review-section p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* 지도 및 수정·삭제 버튼 */
+
+.detail-page .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.detail-map-actions,
+.detail-edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.detail-edit-actions {
+    margin-left: auto;
+}
+
+.detail-page .map-button,
+.detail-page .primary-button,
+.detail-page .delete-button {
+    margin: 0;
+    padding: 10px 14px;
+
+    border-radius: 6px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.detail-page .map-button {
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    background: var(--color-background);
+}
+
+.detail-page .map-button:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.detail-feedback {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+
+/* 모바일 상세페이지 */
+
+@media (max-width: 768px) {
+
+    .detail-page .place-detail {
+        padding: 16px;
+    }
+
+    .detail-page .detail-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding-bottom: 20px;
+    }
+
+    .detail-heading h1 {
+        font-size: 24px;
+    }
+
+    .detail-status-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .detail-page .detail-status-actions button {
+        padding: 10px 4px;
+        min-height: 40px;
+        font-size: 11px;
+        white-space: normal;
+    }
+
+    .detail-page .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin: 20px 0;
+    }
+
+    .detail-page .detail-photo {
+        order: -1;
+    }
+
+    .detail-row {
+        grid-template-columns: 72px minmax(0, 1fr);
+        font-size: 13px;
+    }
+
+    .detail-page .review-section {
+        padding: 16px;
+    }
+
+    .detail-page .detail-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .detail-edit-actions {
+        margin-left: 0;
+    }
+
+    .detail-map-actions a,
+    .detail-edit-actions a,
+    .detail-edit-actions button {
+        flex: 1;
+    }
+}

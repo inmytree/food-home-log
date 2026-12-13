@@ -1,0 +1,296 @@
+/* 공통 폼 */
+
+.place-form {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.place-form fieldset {
+    border: none;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.place-form--edit {
+    max-width: none;
+    margin: 0;
+}
+
+
+/* 수정 페이지 상단 저장 버튼 */
+
+.edit-form-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    padding: 12px 0;
+    margin-bottom: 20px;
+
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.edit-form-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.edit-form-heading h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.edit-save-button {
+    flex-shrink: 0;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* 사진 및 입력 영역 */
+
+.form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+}
+
+.form-photo-section,
+.form-fields {
+    min-width: 0;
+}
+
+.form-photo-section h2,
+.form-section h2 {
+    font-size: 15px;
+    margin: 0 0 12px;
+    color: var(--color-text);
+}
+
+.form-photo-section .place-image,
+.form-photo-section .image-placeholder {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.form-photo-section .image-upload {
+    gap: 8px;
+}
+
+.form-photo-section .image-upload p {
+    font-size: 11px;
+}
+
+
+/* 입력 항목 그룹 */
+
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-section {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.form-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.form-section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.form-section-heading span {
+    font-size: 11px;
+    color: var(--color-text-muted);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+
+/* 입력창 및 라벨 */
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.place-form label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.place-form input:not([type="checkbox"]),
+.place-form select,
+.place-form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+
+    background: var(--color-background);
+    color: var(--color-text);
+
+    font: inherit;
+    font-size: 13px;
+}
+
+.place-form input:focus,
+.place-form select:focus,
+.place-form textarea:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+.place-form textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.place-form input[type="file"] {
+    font-size: 11px;
+    padding: 8px;
+}
+
+
+/* 체크박스 */
+
+.form-checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 12px 0;
+    padding: 9px 10px;
+
+    background: var(--color-accent);
+    border-radius: 6px;
+}
+
+.place-form .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.place-form .checkbox-row input {
+    accent-color: var(--color-primary);
+    margin: 0;
+}
+
+
+/* 저장 및 오류 표시 */
+
+.form-submit {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.place-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-error {
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+
+/* PC 수정 화면 */
+
+@media (min-width: 769px) {
+
+    .place-form--edit .form-layout {
+        grid-template-columns:
+            minmax(200px, 260px) minmax(0, 1fr);
+        align-items: start;
+        gap: 24px;
+    }
+
+    .place-form--edit .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1000px) {
+
+    .place-form--edit .form-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .place-form--edit .form-grid--links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* 모바일 화면 */
+
+@media (max-width: 768px) {
+
+    .place-form {
+        padding: 14px;
+    }
+
+    .edit-form-heading h1 {
+        font-size: 18px;
+    }
+
+    .edit-save-button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .form-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .form-photo-section .place-image,
+    .form-photo-section .image-placeholder {
+        max-height: 240px;
+    }
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .form-checkbox-group {
+        gap: 12px;
+    }
+
+    .place-form input:not([type="checkbox"]),
+    .place-form select,
+    .place-form textarea {
+        min-height: 38px;
+        font-size: 16px;
+    }
+}
